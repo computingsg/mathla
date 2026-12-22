@@ -1,0 +1,93 @@
+# Independent verification for js/content/unit10.js (t24 Lining Up with Special Conditions).
+# Every count is recomputed by brute force: itertools generates every selection / arrangement,
+# and the special condition is applied as a filter. Nothing uses the multiplication formula.
+import json, os, subprocess
+from itertools import permutations, product
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+js = """
+import u from './js/content/unit10.js';
+const out = {};
+for (const [tid, t] of Object.entries(u)) for (const q of t.practice)
+  out[tid + '/' + q.id] = q.type === 'mcq' ? q.answer : q.type === 'compare' ? q.pairs.map(p => p[2]) : q.blanks.map(b => b.answer);
+console.log(JSON.stringify(out));
+"""
+stored = json.loads(subprocess.run(['node', '--input-type=module', '-e', js], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+computed, notes = {}, {}
+
+def adjacent(row, a, b):              # a and b side by side in a straight row
+    return abs(row.index(a) - row.index(b)) == 1
+
+# ---------- explore ----------
+sets = list(product(['Foe', 'Khao piak sen', 'Khao poon'], ['Iced tea', 'Soy milk']))
+assert len(sets) == 6
+kids = ['Anou', 'Dao', 'Seng', 'Mai']
+rows = list(permutations(kids))
+assert len(rows) == 24
+assert sum(adjacent(r, 'Dao', 'Seng') for r in rows) == 12
+assert sum(not adjacent(r, 'Anou', 'Mai') for r in rows) == 12
+assert len(list(product(range(3), range(2)))) == 6        # key card: 3 blouses x 2 sinh
+
+# ---------- practice ----------
+# a: 5 mains x 3 drinks
+mains = ['Foe', 'Khao piak sen', 'Khao poon', 'Khao jee', 'Fried rice']
+drinks = ['Iced tea', 'Soy milk', 'Sugarcane juice']
+computed['t24/a'] = [len(set(product(mains, drinks)))]
+# b: routes A/B/C then 1/2; options are the strings '5 ways', '6 ways', ...
+trips = list(product('ABC', '12'))
+opts_b = [5, 6, 8, 9]
+assert opts_b.count(len(trips)) == 1 and 3 + 2 == 5
+computed['t24/b'] = opts_b.index(len(trips))
+# c: 3-digit numbers from cards 2,4,7,9, different cards
+c = {int(''.join(p)) for p in permutations('2479', 3)}
+assert min(c) == 247 and max(c) == 974
+computed['t24/c'] = [len(c)]
+# d: cards 0,3,6,8, no leading zero
+d = {''.join(p) for p in permutations('0368', 3) if p[0] != '0'}
+assert len({''.join(p) for p in permutations('0368', 3)}) == 24      # the "forgot the 0 rule" distractor in the solution
+computed['t24/d'] = [len(d)]
+# e: 5 football players, Tou and Bounpheng at the two ends
+players = ['Tou', 'Bounpheng', 'Sone', 'Phonesay', 'Vong']
+computed['t24/e'] = [sum(1 for r in permutations(players) if {r[0], r[-1]} == {'Tou', 'Bounpheng'})]
+# f: 5 dancers, Noy and Toukta together; also the two intermediate blanks
+dancers = ['Noy', 'Toukta', 'Vilay', 'Nok', 'Latsamy']
+f_total = sum(adjacent(r, 'Noy', 'Toukta') for r in permutations(dancers))
+f_block = len(list(permutations(['NT-block', 'Vilay', 'Nok', 'Latsamy'])))
+f_inside = len(list(permutations(['Noy', 'Toukta'])))
+assert f_block * f_inside == f_total
+computed['t24/f'] = [f_block, f_inside, f_total]
+# g: 5 friends, Phonesay and Sone NOT together; options 48, 72, 96, 120
+friends = ['Phonesay', 'Sone', 'Latsamy', 'Nok', 'Tou']
+g = sum(not adjacent(r, 'Phonesay', 'Sone') for r in permutations(friends))
+g_together = sum(adjacent(r, 'Phonesay', 'Sone') for r in permutations(friends))
+opts_g = [48, 72, 96, 120]
+assert opts_g.count(g) == 1 and g_together == 48 and len(list(permutations(friends))) == 120
+# gaps method: line up the other 3, choose 2 different gaps (ordered)
+gaps = sum(1 for _ in permutations(['Latsamy', 'Nok', 'Tou'])) * len(list(permutations(range(4), 2)))
+assert gaps == g
+computed['t24/g'] = opts_g.index(g)
+# h: books M1 M2 S1 S2 S3 D; Maths together and Science together
+books = ['M1', 'M2', 'S1', 'S2', 'S3', 'D']
+def together(row, group):
+    pos = sorted(row.index(b) for b in group)
+    return pos[-1] - pos[0] == len(group) - 1
+computed['t24/h'] = [sum(1 for r in permutations(books) if together(r, ['M1', 'M2']) and together(r, ['S1', 'S2', 'S3']))]
+# i: low round table, places 1..5, Grandpa in place 1, Phonethip & Keo in neighbouring seats
+def round_next(s, t, n=5):
+    return (s - t) % n in (1, n - 1)
+people = ['Phonethip', 'Keo', 'Mum', 'Dad']
+i_count = 0
+for p in permutations(people):
+    seat = {name: k + 2 for k, name in enumerate(p)}     # seats 2..5
+    if round_next(seat['Phonethip'], seat['Keo']): i_count += 1
+assert not round_next(2, 5) and round_next(1, 5) and round_next(1, 2)
+computed['t24/i'] = [i_count]
+
+bad = 0
+for k in stored:
+    ok = json.dumps(computed.get(k)) == json.dumps(stored[k])
+    bad += not ok
+    print(f"{'OK ' if ok else 'BAD'} {k:7} computed={computed.get(k)} stored={stored[k]} {notes.get(k, '')}")
+missing = set(computed) - set(stored)
+if missing: print('computed but not stored:', missing); bad += 1
+print(f'{len(stored)} questions, {bad} problems (explore counts 6, 24, 12, 12 also checked)')
