@@ -4,13 +4,13 @@ import { PARTS as P6_PARTS, UNITS as P6_UNITS } from './content/p6/catalog.js';
 import { PARTS as P3_PARTS, UNITS as P3_UNITS } from './content/p3/catalog.js';
 import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
-import { TOPICS } from './content/index.js';
+import { TOPICS } from './content/index.js?v=20261224d';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever one of these files changes.
-import { renderQuestion } from './engine.js?v=20261224c';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224c';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261224c';
-import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224c';
+import { renderQuestion } from './engine.js?v=20261224d';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224d';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224d';
+import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224d';
 import * as A from './art.js';
 import { laoDigitsOn, setLaoDigits } from './digits.js';
 

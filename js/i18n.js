@@ -4,7 +4,7 @@
 //  - Catalog titles and blurbs: i18n/lo/catalog.json (English → Lao), applied once at startup.
 //  - Topic content: js/i18n/lo/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Lao]; a stale or missing entry leaves the English in place.
-import { labelTopic } from './labels.js';
+import { labelTopic } from './labels.js?v=20261224d';
 import { walk, hash } from './walk.js';
 
 const KEY = 'lamt-lang';

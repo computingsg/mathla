@@ -35,7 +35,7 @@ Every picture is made with the Canva connector from this recipe, then checked at
 - **Kip:** in a `{0} kip` box, `30 ພັນ` and `30k` mean 30,000. In a `{0} thousand kip` box, `30`, `30 ພັນກີບ` and `30 000 kip` are all right, and `30 kip` is a unit slip.
 - **Counting words:** any Lao classifier may follow a number (`7 ໜ່ວຍ`), because more than one can be correct.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
-- **After changing `engine.js`, `marking.js`, `units.js`, `store.js`, `lesson.js`, `i18n.js` or `style.css`:** change the `?v=` date everywhere (`grep -rn "?v=" js index.html tools`), or returning visitors may get a mix of old and new files.
+- **After changing `engine.js`, `marking.js`, `units.js`, `store.js`, `lesson.js`, `labels.js`, `i18n.js`, `style.css`, or a lesson file that other new files depend on:** change the `?v=` date everywhere (`grep -rn "?v=" js index.html tools`), or returning visitors may get a mix of old and new files.
 
 ## Lesson pages: section links and data tables
 - **Section links:** `js/lesson.js` draws the strip that stays in view (example, key ideas, current question). They are buttons, not `#` links, because the router uses the part after `#`.

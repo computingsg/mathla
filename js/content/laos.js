@@ -1,6 +1,6 @@
 // Pages that grow out of Lao life: Lao digits, boat racing, weaving, the khaen, the Mekong, the railway and a fair share of buffaloes.
 // Listed in the grade catalogs next to the topics they practise. Answers are recomputed in tools/verify/laos.py.
-import { dataTable } from '../datatable.js';
+import { dataTable } from '../datatable.js?v=20261224d';
 import { T, INK, svg } from './p5/draw.js';
 
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;

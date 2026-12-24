@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // Adapted from mathsg: kip and thousand kip, Lao unit words, Lao digits and Lao counting words.
 import { loDigits } from './format.js';
-import { t } from './i18n.js?v=20261224c';
+import { t } from './i18n.js?v=20261224d';
 
 export const UNITS = {
   kip: ['kip', 'lak', '₭', 'ກີບ'], 'thousand kip': ['thousand kip', 'ພັນກີບ', 'ພັນ ກີບ'], '%': ['%', 'percent', 'per cent', 'ສ່ວນຮ້ອຍ', 'ເປີເຊັນ'],
