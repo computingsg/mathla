@@ -10,7 +10,7 @@ import * as W1 from './walk.mjs';
 import * as W2 from '../../js/walk.js';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const { TOPICS } = await import(ROOT + '/js/content/index.js');
-const { LO } = await import(ROOT + '/js/i18n.js');
+const { LO } = await import(ROOT + '/js/i18n.js?v=20261224');
 let bad = 0;
 const fail = m => { bad++; console.log('FAIL ' + m); };
 
@@ -57,7 +57,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
 
 // 4. UI strings
 const used = new Set();
-for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
+for (const f of ['js/app.js', 'js/engine.js', 'js/store.js', 'js/explorer.js']) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   // every quoted string inside t( … ) or tr( … ), including both sides of a ternary
   for (const m of src.matchAll(/\b(?:tr|t)\(/g)) {
@@ -91,7 +91,10 @@ const drawings = (id, v, key) => {
 };
 for (const [id, t] of Object.entries(TOPICS)) drawings(id, t, '');
 
-const { THINK } = await import(ROOT + '/js/engine.js');
+const { THINK, LEVEL } = await import(ROOT + '/js/engine.js');
+const { SAY } = await import(ROOT + '/js/marking.js');
+const { UNIT_WORDS } = await import(ROOT + '/js/units.js');
+for (const s of [LEVEL, UNIT_WORDS, Object.values(SAY)].flat(2)) if (s) used.add(s);
 for (const [, label] of Object.values(THINK)) used.add(label);
 for (const s of used) if (!(s in LO)) fail(`js/i18n.js has no Lao for t('${s}')`);
 

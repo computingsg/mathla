@@ -150,7 +150,7 @@ const t21 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'A pencil box and a ruler cost <b>12 thousand kip</b>. A pencil box costs <b>3 times</b> as much as a ruler. Mai buys <b>2</b> pencil boxes. How much does she pay?',
       template: '{0} thousand kip', blanks: [{ answer: 18 }], hint: 'Find the cost of one pencil box first.', solution: ['4 units = 12 thousand kip, so 1 unit = 3 thousand kip.', 'Pencil box = 9 thousand kip. Two boxes: <b>18 thousand kip</b> (18,000 kip).'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Seng\'s father is <b>4 times</b> as old as Seng. Their ages add up to <b>40</b>. How old will Seng be in <b>5</b> years?',
-      template: '{0}', blanks: [{ answer: 13 }], hint: '5 units = 40.', solution: ['1 unit = 8, so Seng is 8 now.', 'In 5 years: <b>13</b>.'] },
+      template: '{0}', blanks: [{ answer: 13, unit: 'years' }], hint: '5 units = 40.', solution: ['1 unit = 8, so Seng is 8 now.', 'In 5 years: <b>13</b>.'] },
   ],
   adult: '<b>Lao curriculum link:</b> Enrichment. It uses multiplying and dividing and comparing by "how many times" (Grade 3). Sharing a total in a given ratio is close to Grade 5 (ratio), so this page prepares for it with a bar model (ແຜນວາດແທ່ງ).<br><b>Common mistakes:</b> dividing the total by the "times" number (24 ÷ 3) instead of by the total number of units (24 ÷ 4).<br><b>Tip:</b> always draw the bars, label them, and write the total with a bracket.',
 };
@@ -190,7 +190,7 @@ const t22 = {
     { id: 'd', level: 2, type: 'blanks', prompt: 'There are <b>3 times</b> as many girls as boys in the school dance and music club. There are <b>16</b> more girls than boys. How many children are in the club?',
       template: '{0}', blanks: [{ answer: 32 }], hint: '2 units = 16. The club has 4 units.', solution: ['1 unit = 8.', 'Club = 4 units = <b>32</b> children.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Mum is <b>4 times</b> as old as Mai. Mum is <b>24</b> years older. How old is Mum?',
-      template: '{0}', blanks: [{ answer: 32 }], hint: '3 units = 24.', solution: ['1 unit = 8 (Mai\'s age).', 'Mum = 4 × 8 = <b>32</b>.'] },
+      template: '{0}', blanks: [{ answer: 32, unit: 'years' }], hint: '3 units = 24.', solution: ['1 unit = 8 (Mai\'s age).', 'Mum = 4 × 8 = <b>32</b>.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'A box of tissues costs <b>3 times</b> as much as a pen. The box costs <b>4 thousand kip</b> more than the pen. How much do they cost together?',
       template: '{0} thousand kip', blanks: [{ answer: 8 }], hint: '2 units = 4 thousand kip.', solution: ['1 unit = 2 thousand kip (the pen). The box is 6 thousand kip.', 'Together: 2 thousand + 6 thousand = <b>8 thousand kip</b> (8,000 kip).'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Basket A has <b>2 times</b> as many eggs as Basket B. After <b>10</b> eggs are moved from A to B, they have the <b>same</b> number. How many eggs were in Basket A?',

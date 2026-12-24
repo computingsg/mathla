@@ -131,7 +131,7 @@ const t24 = {
     { id: 'd', level: 2, type: 'blanks', prompt: 'There are <b>20</b> pupils in a school music and dance club in Savannakhet. There are <b>6 more</b> girls than boys. How many girls and how many boys?',
       template: 'girls {0}, boys {1}', blanks: [{ answer: 13 }, { answer: 7 }], hint: '20 − 6 = 14.', solution: ['20 − 6 = 14, half is 7: 7 boys.', '7 + 6 = <b>13</b> girls.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Seng is <b>2 years older</b> than his sister. Their ages add up to <b>12</b>. How old is each of them?',
-      template: 'Seng {0}, sister {1}', blanks: [{ answer: 7 }, { answer: 5 }], hint: '12 − 2 = 10.', solution: ['12 − 2 = 10, half is 5: his sister is 5.', 'Seng is 5 + 2 = <b>7</b>.'] },
+      template: 'Seng {0}, sister {1}', blanks: [{ answer: 7, unit: 'years' }, { answer: 5, unit: 'years' }], hint: '12 − 2 = 10.', solution: ['12 − 2 = 10, half is 5: his sister is 5.', 'Seng is 5 + 2 = <b>7</b>.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Two bunches have <b>17</b> bananas altogether. The difference between them is <b>5</b> bananas. How many bananas are in each bunch?',
       template: 'bigger {0}, smaller {1}', blanks: [{ answer: 11 }, { answer: 6 }], hint: '17 − 5 = 12.', solution: ['17 − 5 = 12, half is 6.', 'Smaller <b>6</b>, bigger <b>11</b>. Check: 11 + 6 = 17 ✓.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Two numbers add up to <b>30</b>. One is <b>10 more</b> than the other. What are they?',

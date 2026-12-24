@@ -28,3 +28,11 @@ Every picture is made with the Canva connector from this recipe, then checked at
 2. Write the English in the unit file and the Lao in `i18n/lo/`. Words in drawings go in `js/i18n/lo/labels.json`.
 3. Add a check to `tools/verify/` that works the answers out again without copying them.
 4. Run the tests in the README, and look at the page at 390 px and 1280 px in both languages.
+
+## Marking and saved progress
+- **Where:** `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`). `js/units.js` holds the units in English and Lao. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question. The Lao for all of them is in `js/i18n.js`. Shared with mathsg, so carry fixes over in both directions.
+- **Units:** the engine reads the unit from the text beside the box: `{0} cm`, `{0} ນາທີ`. A bare number or that unit is accepted, any other unit is not. If the unit is not printed right after the box in both languages, set `unit: 'days'` on the blank. `tests.mjs` fails when English and Lao disagree.
+- **Kip:** in a `{0} kip` box, `30 ພັນ` and `30k` mean 30,000. In a `{0} thousand kip` box, `30`, `30 ພັນກີບ` and `30 000 kip` are all right, and `30 kip` is a unit slip.
+- **Counting words:** any Lao classifier may follow a number (`7 ໜ່ວຍ`), because more than one can be correct.
+- **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **After changing `engine.js`, `marking.js`, `units.js`, `store.js`, `i18n.js` or `style.css`:** change the `?v=` date everywhere (`grep -rn "?v=" js index.html tools`), or returning visitors may get a mix of old and new files.

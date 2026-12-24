@@ -6,9 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
-import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
+// The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever one of these files changes.
+import { renderQuestion } from './engine.js?v=20261224';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
+import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224';
 import * as A from './art.js';
 import { laoDigitsOn, setLaoDigits } from './digits.js';
 
@@ -276,8 +277,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions done', sc.done, sc.total)}</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">${tr('Get it right on your first try to earn the most stars. ★★★ = 90% or more.')}</small></div>
+      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions solved', sc.done, sc.total)}</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">${tr('Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.')}</small></div>
       <button class="btn alt small" id="resetT">${tr('Start again')}</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -295,15 +296,15 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--sun);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}${sc.done ? `<br><small>${tr('{0} on your own', sc.independent)}</small>` : ''}</td><td style="color:var(--sun);font-size:22px;white-space:nowrap" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   const big = `<b style="font-size:26px;color:var(--indigo)">${total}</b>`;
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -80 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Khaen the saola calf'))}</div>
-    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Done')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p><p style="margin:6px 0 0"><small>${tr("This is the work saved in this browser. If several children share this device, their work is mixed together here, so please don't use the stars as a report of what one child can do.")}</small></p></div></div>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Solved')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">${tr('Clear all my progress')}</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm(tr('Clear ALL progress on this device?'))) { resetAll(); renderProgress(); } };
 }
@@ -322,14 +323,14 @@ const ABOUT_EN = `
   <ul>
     <li><b>Let's Explore</b>: a worked example that opens one step at a time, so a child can think before looking.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practise</b>: questions marked ★ to ★★★. A wrong first try gives a <i>hint</i>. After a second one the <i>worked solution</i> appears, and the child can try again.</li>
-    <li><b>Stars</b>: ★★★ means 90% or more, and first-try answers count most. Progress stays in this browser. Nothing is sent anywhere.</li>
+    <li><b>Practise</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>. After a second, different wrong try the <i>worked solution</i> appears, and the child can try again.</li>
+    <li><b>Stars</b>: ★★★ means 90% or more, and first tries count most. Opening a solution earns no star, and a question solved after a hint or a solution is counted as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer. Progress stays in this browser and nothing is sent anywhere, so children who share a device share one record.</li>
   </ul>
   <h3>Fit with the Lao curriculum</h3>
   <p>Grades 1 to 5 are matched to the units of the Ministry of Education and Sports mathematics textbooks. Primary school in Laos has five years, so our sixth level is for <b>the first year of lower secondary (M1)</b>, or for keen Grade 5 pupils. The government has announced a move to six years of primary from 2028–2029.</p>
   <p>Many pages are <b>enrichment</b>: heads-and-legs puzzles, magic squares, the pigeonhole principle and route counting are not in the primary books. Each page ends with notes that say where it fits, what children often get wrong and one tip. The full list is in <a href="${MAP_DOC}" rel="noopener">docs/LAO-ALIGNMENT.md</a>. We matched units from the books' contents pages, so a teacher may know a better place for some of them.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals with a comma or a point (<code>0,5</code> or <code>0.5</code>), large numbers with or without spaces (<code>35 000</code> or <code>35000</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), in ordinary digits or Lao digits (<code data-keep-digits>໓໕</code>). Press <b data-keep-digits>໑໒໓</b> at the top to see every number on the site in Lao digits. A fraction must be in its <b>simplest form</b>: <code>10/24</code> gets a gentle reminder. Units such as <code>cm</code>, <code>kip</code> or <code lang="lo">ກີບ</code> are ignored.</p>
+  <p>Answer boxes accept whole numbers, decimals with a comma or a point (<code>0,5</code> or <code>0.5</code>), large numbers with or without spaces (<code>35 000</code> or <code>35000</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), in ordinary digits or Lao digits (<code data-keep-digits>໓໕</code>). Press <b data-keep-digits>໑໒໓</b> at the top to see every number on the site in Lao digits. A fraction must be in its <b>simplest form</b>: <code>10/24</code> gets a gentle reminder. You can leave the unit out. If your child types one, in English or Lao, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <h3>Please check the Lao</h3>
   <p>The Lao text was translated by AI, using the words of the Ministry's textbooks where we could find them. <b>A Lao teacher has not checked it yet.</b> If a word or a question sounds wrong, please <a href="${ISSUES}" rel="noopener">tell us on GitHub</a>.</p>
   <h3>Credits and licence</h3>
@@ -343,14 +344,14 @@ const ABOUT_LO = `
   <ul>
     <li><b>ມາສຳຫຼວດນຳກັນ</b>: ຕົວຢ່າງທີ່ເປີດອອກເທື່ອລະຂັ້ນ ເພື່ອໃຫ້ເດັກຄິດກ່ອນເບິ່ງ.</li>
     <li><b>ຈື່ໄວ້</b>: ໃຈຄວາມສຳຄັນ ໃນບໍ່ເທົ່າໃດປະໂຫຍກ.</li>
-    <li><b>ຝຶກຫັດ</b>: ຄຳຖາມລະດັບ ★ ຫາ ★★★. ຖ້າຕອບຜິດເທື່ອທຳອິດ ຈະມີ<i>ຄຳແນະນຳ</i>. ຖ້າຜິດເທື່ອທີສອງ ຈະມີ<i>ວິທີແກ້</i>ສະແດງອອກມາ ແລະ ເດັກສາມາດລອງໃໝ່ໄດ້.</li>
-    <li><b>ດາວ</b>: ★★★ ໝາຍຄວາມວ່າຖືກ 90% ຂຶ້ນໄປ; ຂໍ້ທີ່ຖືກຕັ້ງແຕ່ເທື່ອທຳອິດໄດ້ຄະແນນຫຼາຍສຸດ. ຜົນການຮຽນເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ບໍ່ໄດ້ສົ່ງໄປໃສ.</li>
+    <li><b>ຝຶກຫັດ</b>: ຄຳຖາມມີສາມລະດັບ: ເລີ່ມຕົ້ນ, ຝຶກຫັດ ແລະ ທ້າທາຍ. ຖ້າຕອບຜິດເທື່ອທຳອິດ ຈະມີ<i>ຄຳແນະນຳ</i>. ຖ້າຜິດເທື່ອທີສອງດ້ວຍຄຳຕອບອື່ນ ຈະມີ<i>ວິທີແກ້</i>ສະແດງອອກມາ ແລະ ເດັກສາມາດລອງໃໝ່ໄດ້.</li>
+    <li><b>ດາວ</b>: ★★★ ໝາຍຄວາມວ່າຖືກ 90% ຂຶ້ນໄປ; ຂໍ້ທີ່ຖືກຕັ້ງແຕ່ເທື່ອທຳອິດໄດ້ຄະແນນຫຼາຍສຸດ. ການເປີດເບິ່ງວິທີແກ້ບໍ່ໄດ້ດາວ ແລະ ຂໍ້ທີ່ແກ້ໄດ້ຫຼັງຈາກເບິ່ງຄຳແນະນຳ ຫຼື ວິທີແກ້ ຈະນັບເປັນ "ມີການຊ່ວຍ". ດາວມີໄວ້ໃຫ້ກຳລັງໃຈ ບໍ່ແມ່ນການສອບເສັງ: ຖ້າຢາກຮູ້ວ່າເດັກເຂົ້າໃຈບໍ ໃຫ້ເດັກອະທິບາຍຄຳຕອບ. ຜົນການຮຽນເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ບໍ່ໄດ້ສົ່ງໄປໃສ ສະນັ້ນ ເດັກທີ່ໃຊ້ເຄື່ອງດຽວກັນຈະມີຜົນການຮຽນລວມກັນ.</li>
   </ul>
   <h3>ຄວາມສອດຄ່ອງກັບຫຼັກສູດລາວ</h3>
   <p>ປ.1 ຫາ ປ.5 ໄດ້ທຽບກັບບົດຕ່າງໆ ໃນປຶ້ມແບບຮຽນຄະນິດສາດ ຂອງກະຊວງສຶກສາທິການ ແລະ ກິລາ. ໂຮງຮຽນປະຖົມຂອງລາວມີ 5 ປີ ສະນັ້ນ ລະດັບທີຫົກຂອງພວກເຮົາແມ່ນສຳລັບ <b>ມ.1</b> ຫຼື ນັກຮຽນ ປ.5 ທີ່ຢາກທ້າທາຍຕົນເອງ. ລັດຖະບານໄດ້ປະກາດວ່າຈະປ່ຽນເປັນປະຖົມ 6 ປີ ຕັ້ງແຕ່ສົກຮຽນ 2028–2029.</p>
   <p>ຫຼາຍໜ້າແມ່ນ<b>ບົດເສີມ</b>: ໂຈດຫົວກັບຂາ, ຮູບຈະຕຸລັດມະຫັດສະຈັນ, ຫຼັກການຮັງນົກກາງແກ ແລະ ການນັບເສັ້ນທາງ ບໍ່ມີໃນປຶ້ມປະຖົມ. ທ້າຍແຕ່ລະໜ້າມີໝາຍເຫດບອກວ່າໜ້ານັ້ນກົງກັບບົດໃດ, ເດັກມັກຜິດບ່ອນໃດ ແລະ ຄຳແນະນຳໜຶ່ງຂໍ້. ລາຍການທັງໝົດຢູ່ໃນ <a href="${MAP_DOC}" rel="noopener">docs/LAO-ALIGNMENT.md</a>. ພວກເຮົາທຽບຈາກໜ້າສາລະບານຂອງປຶ້ມ ສະນັ້ນ ຄູອາດຮູ້ຈັກບ່ອນທີ່ເໝາະສົມກວ່າ.</p>
   <h3>ການພິມຄຳຕອບ</h3>
-  <p>ຫ້ອງຄຳຕອບຮັບຈຳນວນຖ້ວນ, ຈຳນວນທົດສະນິຍົມທີ່ໃຊ້ (,) ຫຼື (.) (<code>0,5</code> ຫຼື <code>0.5</code>), ຈຳນວນໃຫຍ່ທີ່ມີ ຫຼື ບໍ່ມີຍະຫວ່າງ (<code>35 000</code> ຫຼື <code>35000</code>), ເລກສ່ວນ (<code>7/4</code>), ເລກສ່ວນປະສົມ (<code>1 3/4</code>) ແລະ ຈຳນວນລົບ (<code>-5</code>) ຈະພິມດ້ວຍເລກທຳມະດາ ຫຼື ເລກລາວ (<code data-keep-digits>໓໕</code>) ກໍໄດ້. ກົດ <b data-keep-digits>໑໒໓</b> ຢູ່ດ້ານເທິງ ເພື່ອເບິ່ງທຸກຈຳນວນເປັນເລກລາວ. ເລກສ່ວນຕ້ອງ<b>ຄັດຈ້ອນ</b>ໃຫ້ຮຽບຮ້ອຍ: ຖ້າພິມ <code>10/24</code> ຈະມີຄຳເຕືອນ. ຫົວໜ່ວຍເຊັ່ນ <code>cm</code>, <code>kip</code> ຫຼື <code>ກີບ</code> ຈະບໍ່ຖືກນຳມາຄິດ.</p>
+  <p>ຫ້ອງຄຳຕອບຮັບຈຳນວນຖ້ວນ, ຈຳນວນທົດສະນິຍົມທີ່ໃຊ້ (,) ຫຼື (.) (<code>0,5</code> ຫຼື <code>0.5</code>), ຈຳນວນໃຫຍ່ທີ່ມີ ຫຼື ບໍ່ມີຍະຫວ່າງ (<code>35 000</code> ຫຼື <code>35000</code>), ເລກສ່ວນ (<code>7/4</code>), ເລກສ່ວນປະສົມ (<code>1 3/4</code>) ແລະ ຈຳນວນລົບ (<code>-5</code>) ຈະພິມດ້ວຍເລກທຳມະດາ ຫຼື ເລກລາວ (<code data-keep-digits>໓໕</code>) ກໍໄດ້. ກົດ <b data-keep-digits>໑໒໓</b> ຢູ່ດ້ານເທິງ ເພື່ອເບິ່ງທຸກຈຳນວນເປັນເລກລາວ. ເລກສ່ວນຕ້ອງ<b>ຄັດຈ້ອນ</b>ໃຫ້ຮຽບຮ້ອຍ: ຖ້າພິມ <code>10/24</code> ຈະມີຄຳເຕືອນ. ບໍ່ພິມຫົວໜ່ວຍກໍໄດ້. ຖ້າພິມ (ພາສາລາວ ຫຼື ອັງກິດ) ຕ້ອງເປັນຫົວໜ່ວຍທີ່ໂຈດຖາມ: ຖ້າໂຈດຖາມຄວາມຍາວເປັນຊັງຕີແມັດ <code>80 kg</code> ຈະບໍ່ຖືກ.</p>
   <h3>ຊ່ວຍກວດພາສາລາວໃຫ້ແດ່</h3>
   <p>ຂໍ້ຄວາມພາສາລາວແປດ້ວຍ AI ໂດຍໃຊ້ຄຳສັບຈາກປຶ້ມແບບຮຽນຂອງກະຊວງເທົ່າທີ່ຊອກໄດ້. <b>ຍັງບໍ່ທັນມີຄູຄົນລາວກວດເທື່ອ.</b> ຖ້າຄຳໃດ ຫຼື ໂຈດໃດຟັງແລ້ວບໍ່ຖືກ ກະລຸນາ<a href="${ISSUES}" rel="noopener">ບອກພວກເຮົາຢູ່ GitHub</a>.</p>
   <h3>ທີ່ມາ ແລະ ລິຂະສິດ</h3>

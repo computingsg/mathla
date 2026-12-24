@@ -310,7 +310,7 @@ const t13 = {
       template: '{0}th', blanks: [{ answer: 24 }],
       hint: 'Fridays: 3, 10, …', solution: ['Fridays: 3, 10, 17, 24', 'The fourth Friday is the <b>24th</b>.'] },
     { id: 'c', level: 2, type: 'blanks', prompt: 'A village market near Mai\'s home opens every <b>Sunday</b>. The <b>1st</b> of a <b>30</b>-day month is a Sunday. On how many days is the market open that month?',
-      template: '{0}', blanks: [{ answer: 5 }],
+      template: '{0}', blanks: [{ answer: 5, unit: 'days' }],
       hint: 'List them: 1, 8, …', solution: ['Sundays: 1, 8, 15, 22, 29', 'There are <b>5</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Dao circles <b>three dates in one column</b> of a calendar. They add up to <b>48</b>. What is the <b>top</b> date?',
       art: calendar(2, 30, { hl: [9, 16, 23], hide: true, label: 'A calendar with three dates highlighted, one above the other in the same column; the other dates are hidden' }),

@@ -150,7 +150,7 @@ const t15 = {
       template: '{0} minutes', blanks: [{ answer: 8 }],
       hint: 'To lap him, she must gain one whole lap: 400 m.', solution: ['Gain: 50 m a minute.', '400 ÷ 50 = <b>8 minutes</b>'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Seng leaves home at <b>7:00</b>, walking 60 m each minute. His father leaves home at <b>7:10</b>, cycling 260 m each minute along the same road. At what time does his father catch up?',
-      template: '7:{0}', blanks: [{ answer: 13 }],
+      template: '7:{0}', blanks: [{ answer: 13, unit: 'min' }],
       hint: 'Head start: 10 minutes of walking.', solution: ['Head start: 60 × 10 = 600 m.', 'Gain: 260 − 60 = 200 m a minute. 600 ÷ 200 = 3 minutes.', '7:10 + 3 minutes = <b>7:13</b>'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'In question g, how far from home is Seng when his father catches him?',
       template: '{0} m', blanks: [{ answer: 780 }],

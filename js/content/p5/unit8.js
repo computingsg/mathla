@@ -188,7 +188,7 @@ const s3 = {
       hint: 'Pao has 4 more. After Vilay gives 2, the gap is 8.',
       solution: ['Pao has 4 more than Vilay.', 'After Vilay gives 2, the gap is 8, and Pao has 3 parts to her 1 part: 2 parts = 8, 1 part = 4.', 'Vilay had 4 + 2 = <b>6</b>; Pao had <b>10</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Uncle Souk is <b>24</b> years older than his son. He is also <b>4 times</b> as old as his son. How old are they?',
-      template: 'Son: {0} &nbsp; Uncle Souk: {1}', blanks: [{ answer: 8, label: 'son' }, { answer: 32, label: 'father' }],
+      template: 'Son: {0} &nbsp; Uncle Souk: {1}', blanks: [{ answer: 8, unit: 'years', label: 'son' }, { answer: 32, unit: 'years', label: 'father' }],
       hint: 'Father = 4 parts, son = 1 part. The 3 extra parts are 24 years.',
       solution: ['3 parts = 24, so 1 part = 8.', 'Son <b>8</b>, father <b>32</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'At the market, Basket A has <b>3 times</b> as many rambutans as Basket B. After <b>20</b> are moved from A to B, the baskets have the same number. How many were in each at first?',

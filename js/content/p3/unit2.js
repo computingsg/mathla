@@ -82,7 +82,7 @@ const t03 = {
       hint: '8 × ? = 48.',
       solution: ['8 × 6 = 48, so it is <b>6 m</b> wide.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'A square sheet of saa paper has sides of <b>1 m</b>. How many <b>1 cm × 1 cm</b> squares would cover it?',
-      template: '{0}', blanks: [{ answer: 10000 }],
+      template: '{0}', blanks: [{ answer: 10000, unit: 'cm²' }],
       hint: '1 m = 100 cm. How many rows of how many?',
       solution: ['1 m = 100 cm, so 100 rows of 100 small squares.', '100 × 100 = <b>10,000</b>. So 1 m² = 10,000 cm².'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Uncle Souk tiles the front porch of his house. It is <b>6 m</b> long and <b>2 m</b> wide, and he uses large square tiles of side <b>1 m</b>. Each tile costs <b>150,000 kip</b>. How much do the tiles cost?',

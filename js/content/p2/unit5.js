@@ -85,7 +85,7 @@ const t09 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Each square side is 1 cm. Find the perimeter and the area of the shape.',
       art: gridShape([[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], 4, 3, { label: 'A 3 by 2 rectangle on squared paper' }),
-      template: 'perimeter = {0} cm, area = {1} squares', blanks: [{ answer: 10, label: 'perimeter' }, { answer: 6, label: 'area' }],
+      template: 'perimeter = {0} cm, area = {1} squares', blanks: [{ answer: 10, label: 'perimeter' }, { answer: 6, unit: 'cm²', label: 'area' }],
       hint: 'Walk around the edge. Then count the squares.', solution: ['3 + 2 + 3 + 2 = <b>10 cm</b>.', '2 rows of 3: <b>6</b> squares.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'How many squares does this L-shape cover?',
       art: gridShape([[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]], 4, 3, { label: 'An L-shape: a column of 3 squares with 2 more squares to the right along the bottom' }),

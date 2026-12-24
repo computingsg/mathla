@@ -7,7 +7,7 @@ every page into Lao, including the words inside the drawings.
 
 - **Let's Explore** (ມາຄົ້ນຫານຳກັນ): worked examples, one step at a time
 - **Remember**: the key ideas in a few sentences
-- **Practise**: questions rated ★ to ★★★, with a hint after a wrong first try and a worked solution after the second
+- **Practise**: questions marked Warm-up, Practice or Challenge, with a hint after a wrong first try and a worked solution after the second
 - **Stars** for each topic, saved only in the child's own browser
 
 Pupils meet **Khaen** (ແຄນ), a young saola, and four friends: **Anou** from Vientiane, **Dao** from Pakse, **Seng**, who is

@@ -87,7 +87,7 @@ const t15 = {
       solution: ['The distance reaches 0 at <b>10 minutes</b>: that is when they meet.', '1500 m closed in 10 min: 1500 ÷ 10 = <b>150 m/min</b> together.', '(After that the gap grows again at the same rate: 600 m after 4 more minutes.)'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'Khaen walks to a cool forest stream, rests in the shade, then trots home. The graph shows his distance from home. At which two times was he exactly <b>800 m</b> from home?',
       art: graph([{ pts: LEO, color: '#f2a516', label: 'Khaen', lp: 1 }], { xmax: 40, ymax: 1800, xstep: 5, ystep: 200, label: 'Graph of Khaen\'s walk' }),
-      template: 'At {0} minutes and at {1} minutes', blanks: [{ answer: 10, label: 'first time' }, { answer: 35, label: 'second time' }],
+      template: 'At {0} minutes and at {1} minutes', blanks: [{ answer: 10, unit: 'min', label: 'first time' }, { answer: 35, unit: 'min', label: 'second time' }],
       hint: 'On the way out he covers 1600 m in 20 min. On the way back he covers 1600 m in 10 min. 800 m is half of 1600 m.',
       solution: ['Going: 800 m is halfway, so halfway through 0–20 min: <b>10 minutes</b>.', 'Returning (30 to 40 min): he is halfway home at <b>35 minutes</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Keo cycles from home to the dinosaur museum in Savannakhet, <b>4500 m</b> away, at 150 m/min. <b>10 minutes</b> later his dad rides his motorbike along the same route at 450 m/min. When and where does Dad catch up?',
