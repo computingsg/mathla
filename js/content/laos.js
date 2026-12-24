@@ -1,5 +1,6 @@
 // Pages that grow out of Lao life: Lao digits, boat racing, weaving, the khaen, the Mekong, the railway and a fair share of buffaloes.
 // Listed in the grade catalogs next to the topics they practise. Answers are recomputed in tools/verify/laos.py.
+import { dataTable } from '../datatable.js';
 import { T, INK, svg } from './p5/draw.js';
 
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
@@ -16,7 +17,8 @@ export function columns(data, max, step) {
   const H = 150, y = v => 170 - v / max * H, w = 74; let g = '';
   for (let v = 0; v <= max; v += step) g += `<path d="M44 ${y(v)} H${52 + data.length * w}" stroke="#d8ccb4" stroke-width="1.5"/>${T(38, y(v) + 5, v, { size: 13, anchor: 'end' })}`;
   data.forEach(([n, v, c], i) => { g += `<rect x="${60 + i * w}" y="${y(v)}" width="48" height="${170 - y(v)}" fill="${c}" ${S}/>${T(84 + i * w, 190, n, { size: 13 })}`; });
-  return svg(`0 0 ${60 + data.length * w} 200`, g + `<path d="M44 170 H${52 + data.length * w}" ${S}/>`, `Column chart: ${data.map(([n, v]) => `${n} ${v}`).join(', ')}`, wide(420));
+  return svg(`0 0 ${60 + data.length * w} 200`, g + `<path d="M44 170 H${52 + data.length * w}" ${S}/>`, `Column chart: ${data.map(([n, v]) => `${n} ${v}`).join(', ')}`, wide(420))
+    + dataTable(['', 'Number'], data.map(([n, v]) => [n, v]));
 }
 const LO = '໐໑໒໓໔໕໖໗໘໙';
 export const lao = n => String(n).replace(/\d/g, d => LO[d]);
@@ -64,7 +66,8 @@ const lineGraph = (pts, max, step, { unit = 'm', label = 'Line graph' } = {}) =>
   for (let v = 0; v <= max; v += step) g += `<path d="M44 ${y(v)} H${x(pts.length - 1) + 20}" stroke="#d8ccb4" stroke-width="1.5"/>${T(38, y(v) + 5, v, { size: 13, anchor: 'end' })}`;
   g += `<polyline points="${pts.map(([, v], i) => `${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${RIVER}" stroke-width="4" stroke-linejoin="round"/>`;
   pts.forEach(([n, v], i) => { g += `<circle cx="${x(i)}" cy="${y(v)}" r="5.5" fill="${GOLD}" ${S} stroke-width="2"/>${T(x(i), 208, n, { size: 13 })}`; });
-  return svg(`0 0 ${x(pts.length - 1) + 30} 216`, g + T(38, 14, unit, { size: 13, anchor: 'end' }), `${label}: ${pts.map(([n, v]) => `${n} ${v}`).join(', ')}`, wide(480));
+  return svg(`0 0 ${x(pts.length - 1) + 30} 216`, g + T(38, 14, unit, { size: 13, anchor: 'end' }), `${label}: ${pts.map(([n, v]) => `${n} ${v}`).join(', ')}`, wide(480))
+    + dataTable(['', label], pts);
 };
 const LEVEL = [['Apr', 1], ['May', 2], ['Jun', 4], ['Jul', 7], ['Aug', 10], ['Sep', 9], ['Oct', 6], ['Nov', 3]];
 

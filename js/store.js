@@ -1,5 +1,5 @@
 // Progress kept on this device (localStorage, falls back to memory).
-import { t } from './i18n.js?v=20261224b';
+import { t } from './i18n.js?v=20261224c';
 const KEY = 'lactmath:v1'; // own key: the country sites share the computing.sg origin
 let mem = {};
 function load() {

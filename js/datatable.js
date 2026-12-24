@@ -1,0 +1,3 @@
+// The numbers behind a graph, as a table the reader can open. It holds only what the graph shows, never the answer.
+// It is part of the drawing, so its words are translated by labels.js from js/i18n/lo/labels.json.
+export const dataTable = (head, rows, note = '') => `<details class="data-table"><summary>Read this graph as a table</summary><table class="tbl"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([n, ...v]) => `<tr><th scope="row">${String(n).replace(/\|/g, ' ')}</th>${v.map(x => `<td>${x ?? '?'}</td>`).join('')}</tr>`).join('')}</tbody></table>${note ? `<p>${note}</p>` : ''}</details>`;

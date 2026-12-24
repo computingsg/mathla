@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // Adapted from mathsg: kip and thousand kip, Lao unit words, Lao digits and Lao counting words.
 import { loDigits } from './format.js';
-import { t } from './i18n.js?v=20261224b';
+import { t } from './i18n.js?v=20261224c';
 
 export const UNITS = {
   kip: ['kip', 'lak', '₭', 'ກີບ'], 'thousand kip': ['thousand kip', 'ພັນກີບ', 'ພັນ ກີບ'], '%': ['%', 'percent', 'per cent', 'ສ່ວນຮ້ອຍ', 'ເປີເຊັນ'],
@@ -62,7 +62,7 @@ export function scale(typed, box) {
   return typed.times;
 }
 
-const plain = s => s.replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+const plain = s => s.replace(/\s+/g, ' ').replace(/ ?<br *\/?> ?/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
 // What is printed around each answer box: { before, after, unit } by blank number.
 export function boxContext(q) {
   const tpl = String(q.template || ''), out = [];
@@ -70,7 +70,7 @@ export function boxContext(q) {
   toks.forEach((k, j) => {
     const prevEnd = j ? toks[j - 1].index + toks[j - 1][0].length : 0;
     const before = plain(tpl.slice(prevEnd, k.index));
-    const after = plain(tpl.slice(k.index + k[0].length, toks[j + 1]?.index ?? tpl.length)).replace(/^\s{2,}\p{L}\s*[=:].*$/su, ''); // "f = {0}   g = {1}": g names the next box
+    const after = plain(tpl.slice(k.index + k[0].length, toks[j + 1]?.index ?? tpl.length)).split('\n')[0].replace(/^\s{2,}\p{L}\s*[=:].*$/u, ''); // "f = {0}   g = {1}": g names the next box, and so does the next line
     const unit = /₭\s*$/.test(before) ? 'kip' : leadingUnit(after);
     for (const i of k[1].split(',')) out[+i] = { before, after, unit: q.blanks?.[i]?.unit ?? unit };
   });
