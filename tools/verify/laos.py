@@ -62,5 +62,6 @@ assert shares(17, h(2, 3, 9)) == [9, 6, 2]
 chk('p5S5a', [18 * f for f in h(2, 3, 9)]); t = sum(h(2, 4, 8)); chk('p5S5b', (t.numerator, t.denominator)); chk('p5S5c', shares(7, h(2, 4, 8)))
 chk('p5S5d', shares(11, h(2, 4, 6))); assert sum(h(2, 3, 6)) == 1; chk('p5S5e', 'No, the shares use up all 12 goats'); chk('p5S5f', 9 - 8.5)
 chk('p5S5g', only(a for a in range(1, 60) if shares(19, h(2, 4, a)))); chk('p5S5h', only(n for n in range(1, 500) if shares(n, h(2, 3, 8))))
+assert sum(h(2, 4, 12)) == h(6)[0] * 5 and [6 * f for f in h(2, 4, 12)].count(3) == 1 and not shares(5, h(2, 4, 12)); chk('p5S5i', 'No, two of the shares are not whole ducks')
 missing = set(stored) - seen
 print('ALL OK' if ok and not missing else f'PROBLEMS {missing}'); raise SystemExit(0 if ok and not missing else 1)

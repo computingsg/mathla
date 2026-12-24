@@ -419,6 +419,7 @@ input.blank.wide{width:12em}
   .lang-toggle button[aria-pressed="true"]{display:none} /* small screens: only the switch to the other language */
   .topnav{gap:2px}
 }
-@media (max-width:400px){.brand-text{font-size:16px}.brand-logo{width:32px;height:32px}.brand{gap:6px}.topnav a{padding:6px 6px;font-size:12.5px}}
+@media (max-width:400px){.brand-text{font-size:16px}.brand-logo{width:32px;height:32px}.brand{gap:6px}.topbar{gap:6px;padding-left:8px;padding-right:8px}.topnav{gap:1px}.topnav a{padding:6px 4px;font-size:12.5px}}
+@media (max-width:340px){.brand-logo{display:none}} /* Lao menu words are longer: the name alone still leads home */
 .loading{min-height:200px;display:grid;place-items:center;color:var(--ink-soft);font-weight:700}
 code{white-space:nowrap}
