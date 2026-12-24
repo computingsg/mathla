@@ -93,6 +93,7 @@ const marks = [
   // Lao unit words, counting words and digits
   ['{0} ນາທີຫຼັງຈາກນັ້ນ', one(45), ['45 minutes'], '', '', '', ''], ['{0} ນາທີ', one(45), ['໔໕ ນາທີ'], '', '', '', ''], ['{0} ນາທີ', one(45), ['45 ຊົ່ວໂມງ'], 'nearly', 'unit', 'minutes', ''], ['{0} minutes', one(45), ['45 ວິ'], 'nearly', 'unit', 'minutes', ''],
   ['{0} m/ນາທີ', one(70), ['70 m/min'], '', '', '', ''], ['{0} m/min', one(70), ['70 m'], 'nearly', 'unit', 'm/min', ''], ['{0} ວິທີ', one(6), ['6 ວິທີ'], '', '', '', ''], ['{0} ວິທີ', one(6), ['6 ວິ'], 'nearly', 'unit', '', ''],
+  ['<i>f</i> = {0} &nbsp; <i>g</i> = {1}', [{ answer: 2 }, { answer: 5 }], ['2 g', '5'], 'nearly', 'unit,', 'does not use the one you typed', 'in <b>g'], ['five {0}s', one(10), ['10'], '', '', '', ''], ['five {0}s', one(10), ['10 seconds'], 'nearly', 'unit', 'does not use', ''], ['{0}&nbsp;cm', one(3), ['3 m'], 'nearly', 'unit', 'cm', ''],
   ['{0}', one(7), ['7 ໜ່ວຍໝາກມ່ວງ'], '', '', '', ''], ['{0} cm', one(7), ['7 ໂຕ'], 'nearly', 'unit', 'cm', ''],
   ['{0} kg', one(2.5), ['໒,໕ ກິໂລ'], '', '', '', ''], ['{0}', one(0.5), ['໒/໔'], 'nearly', 'form', 'simplest form', ''], ['{0}', one(0.5), ['໑/໐'], 'entry', 'zero', 'cannot be', same], ['{0}', one(0.5), ['໒/໖'], 'value', 'value', 'does not have the right value', 'simplest'],
   ['{0} m²', one(12), ['12 m2'], '', '', '', ''], ['{0} m²', one(12), ['12 sq m'], '', '', '', ''], ['{0} m²', one(12), ['12 m'], 'nearly', 'unit', 'm²', ''], ['{0} m', one(12), ['12 m²'], 'nearly', 'unit', 'in <b>m</b>', ''],

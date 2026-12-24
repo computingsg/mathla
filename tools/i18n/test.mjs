@@ -10,7 +10,7 @@ import * as W1 from './walk.mjs';
 import * as W2 from '../../js/walk.js';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const { TOPICS } = await import(ROOT + '/js/content/index.js');
-const { LO } = await import(ROOT + '/js/i18n.js?v=20261224');
+const { LO } = await import(ROOT + '/js/i18n.js?v=20261224b');
 let bad = 0;
 const fail = m => { bad++; console.log('FAIL ' + m); };
 

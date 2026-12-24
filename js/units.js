@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // Adapted from mathsg: kip and thousand kip, Lao unit words, Lao digits and Lao counting words.
 import { loDigits } from './format.js';
-import { t } from './i18n.js?v=20261224';
+import { t } from './i18n.js?v=20261224b';
 
 export const UNITS = {
   kip: ['kip', 'lak', '₭', 'ກີບ'], 'thousand kip': ['thousand kip', 'ພັນກີບ', 'ພັນ ກີບ'], '%': ['%', 'percent', 'per cent', 'ສ່ວນຮ້ອຍ', 'ເປີເຊັນ'],
@@ -38,7 +38,8 @@ const tidy = s => s.toLowerCase()
 // The unit that the text after a box begins with. Lao does not put spaces between words; English does.
 function leadingUnit(after) {
   const s = tidy(after).trim();
-  return ALIAS.get(NAMES.find(n => s.startsWith(n) && (LAO.test(n) || !/^[a-z²³/]/.test(s.slice(n.length))))) || '';
+  return /^s(?![a-z])/i.test(after) ? '' : // "five {0}s" is a plural, not seconds
+    ALIAS.get(NAMES.find(n => s.startsWith(n) && (LAO.test(n) || !/^[a-z²³/]/.test(s.slice(n.length))))) || '';
 }
 
 // "30 cm" -> { num: '30', unit: 'cm' }   "₭30 000" -> { num: '30 000', unit: 'kip' }   "8 tins" -> { num: '8', word: 'tins' }
@@ -68,7 +69,8 @@ export function boxContext(q) {
   const toks = [...tpl.matchAll(/\{(?:[fm]:)?([\d,]+)\}/g)];
   toks.forEach((k, j) => {
     const prevEnd = j ? toks[j - 1].index + toks[j - 1][0].length : 0;
-    const before = plain(tpl.slice(prevEnd, k.index)), after = plain(tpl.slice(k.index + k[0].length, toks[j + 1]?.index ?? tpl.length));
+    const before = plain(tpl.slice(prevEnd, k.index));
+    const after = plain(tpl.slice(k.index + k[0].length, toks[j + 1]?.index ?? tpl.length)).replace(/^\s{2,}\p{L}\s*[=:].*$/su, ''); // "f = {0}   g = {1}": g names the next box
     const unit = /₭\s*$/.test(before) ? 'kip' : leadingUnit(after);
     for (const i of k[1].split(',')) out[+i] = { before, after, unit: q.blanks?.[i]?.unit ?? unit };
   });
