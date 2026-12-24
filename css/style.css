@@ -433,6 +433,7 @@ code{white-space:nowrap}
 .lesson-nav button:hover{background:var(--bg)}
 .lesson-nav button[aria-current]{border-bottom-color:var(--coral);color:var(--indigo-d)}
 .lesson-nav .now{position:sticky;right:0;margin-left:auto;background:var(--indigo);color:#fff;border-radius:5px;border-bottom:0;outline:1px dashed rgba(255,255,255,.6);outline-offset:-5px;box-shadow:-6px 0 0 var(--paper)}
+.lesson-nav .now[aria-current]{background:var(--indigo-d);color:#fff;outline:2px solid var(--sun)}
 .lesson-nav .now:hover{background:var(--indigo-d)}
 .lesson-nav button:focus-visible{outline:3px solid var(--grape);outline-offset:-3px}
 .in-lesson .q,.in-lesson .section{scroll-margin-top:76px}

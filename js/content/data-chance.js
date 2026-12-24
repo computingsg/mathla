@@ -1,8 +1,8 @@
 // Data and chance, one page each for Grades 1, 2, 4, 5 and 6. The Grade 3 page is p3L5 in laos.js.
 // All survey numbers are made up for the lessons. Answers are recomputed in tools/verify/data_chance.py.
-import { dataTable } from '../datatable.js?v=20261224d';
+import { dataTable } from '../datatable.js?v=20261224e';
 import { T, INK, svg } from './p5/draw.js';
-import { tally, columns, wide } from './laos.js?v=20261224d';
+import { tally, columns, wide } from './laos.js?v=20261224e';
 
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 const S2 = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
