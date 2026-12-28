@@ -2,9 +2,9 @@
 //  - The choice is kept in localStorage ('lamt-lang'); ?lang=lo or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Lao version of a UI string in Lao mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/lo/catalog.json (English → Lao), applied once at startup.
-//  - Topic content: js/i18n/lo/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
+//  - Topic content: js/i18n/lo/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Lao]; a stale or missing entry leaves the English in place.
-import { labelTopic } from './labels.js?v=20261228b';
+import { labelTopic } from './labels.js?v=20261228c';
 import { walk, hash } from './walk.js';
 
 const KEY = 'lamt-lang';
@@ -107,6 +107,7 @@ export const LO = {
   'Choose a grade': 'ເລືອກຊັ້ນຮຽນ',
   'All grades': 'ທຸກຊັ້ນຮຽນ',
   'Loading…': 'ກຳລັງໂຫຼດ…',
+  'Other countries: {0}': 'ປະເທດອື່ນໆ: {0}',
   'This page did not load. Check the internet connection, then try again.': 'ໂຫຼດໜ້ານີ້ບໍ່ໄດ້. ກະລຸນາກວດເບິ່ງອິນເຕີເນັດ ແລ້ວລອງໃໝ່.',
   'Try again': 'ລອງໃໝ່',
   // lists

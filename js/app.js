@@ -7,10 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever one of these files changes.
-import { renderQuestion } from './engine.js?v=20261228b';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228b';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228b';
-import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228b';
+import { renderQuestion } from './engine.js?v=20261228c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
+import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
 import * as A from './art.js';
 import { laoDigitsOn, setLaoDigits } from './digits.js';
 
@@ -70,7 +70,8 @@ function shell() {
   nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for children in Laos, from Grade 1 to the first year of lower secondary. The scenes were painted with AI; Khaen the saola calf and every maths diagram are drawn by hand in code.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>`;
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
 
