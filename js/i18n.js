@@ -4,7 +4,7 @@
 //  - Catalog titles and blurbs: i18n/lo/catalog.json (English → Lao), applied once at startup.
 //  - Topic content: js/i18n/lo/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Lao]; a stale or missing entry leaves the English in place.
-import { labelTopic } from './labels.js?v=20261224e';
+import { labelTopic } from './labels.js?v=20261228b';
 import { walk, hash } from './walk.js';
 
 const KEY = 'lamt-lang';
@@ -64,7 +64,7 @@ export async function translateCatalogs(levels) {
 // ---------- topic content ----------
 const files = {};
 const done = new Set();
-const loadLevel = level => (files[level] ||= fetch(`js/i18n/lo/${level}.json`)
+const loadWords = id => (files[id] ||= fetch(`js/i18n/lo/topics/${id}.json`)
   .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
 const loadLabels = () => (files.labels ||= fetch('js/i18n/lo/labels.json')
   .then(r => (r.ok ? r.json() : {})).catch(() => ({})));
@@ -76,11 +76,10 @@ function setAt(obj, path, val) {
   if (typeof o[ks[ks.length - 1]] === 'string') o[ks[ks.length - 1]] = val;
 }
 // Swap the Lao into one topic object (once). Resolves quietly to English if the file is missing.
-export async function translateTopic(id, topic, level) {
-  if (!isLo || !topic || done.has(id)) return;
-  let map = {};
-  try { map = (await loadLevel(level)) || {}; } catch { map = {}; }
-  const labels = await loadLabels();
+// `loading` is the promise of the topic, so that the topic and its words download at the same time.
+export async function translateTopic(id, loading) {
+  if (!isLo || done.has(id)) return;
+  const [topic, map, labels] = await Promise.all([loading, loadWords(id), loadLabels()]);
   if (done.has(id)) return;
   for (const [p, s] of walk(topic, '', [])) {
     const e = map[id + '|' + p];
@@ -108,6 +107,8 @@ export const LO = {
   'Choose a grade': 'ເລືອກຊັ້ນຮຽນ',
   'All grades': 'ທຸກຊັ້ນຮຽນ',
   'Loading…': 'ກຳລັງໂຫຼດ…',
+  'This page did not load. Check the internet connection, then try again.': 'ໂຫຼດໜ້ານີ້ບໍ່ໄດ້. ກະລຸນາກວດເບິ່ງອິນເຕີເນັດ ແລ້ວລອງໃໝ່.',
+  'Try again': 'ລອງໃໝ່',
   // lists
   'Coming soon': 'ຈະມີໃນໄວໆນີ້',
   '{0} of 3 stars': '{0} ໃນ 3 ດາວ',

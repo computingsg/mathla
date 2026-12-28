@@ -36,6 +36,7 @@ Every picture is made with the Canva connector from this recipe, then checked at
 - **Counting words:** any Lao classifier may follow a number (`7 ໜ່ວຍ`), because more than one can be correct.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **After changing `engine.js`, `marking.js`, `units.js`, `store.js`, `lesson.js`, `labels.js`, `i18n.js`, `style.css`, or a lesson file that other new files depend on:** change the `?v=` date everywhere (`grep -rn "?v=" js index.html tools`), or returning visitors may get a mix of old and new files.
+- **After adding, moving or renaming a topic, a question id or a topic picture:** run `node tools/summary.mjs`. The site first loads only `js/content/summary.js` (topic ids, question ids, pictures) and fetches a topic's own unit file when a pupil opens it (`js/content/load.js`). `tests.mjs` fails while the summary is out of date. The local words are built the same way, one file per topic, in `js/i18n/lo/topics/`.
 
 ## Lesson pages: section links and data tables
 - **Section links:** `js/lesson.js` draws the strip that stays in view (example, key ideas, current question). They are buttons, not `#` links, because the router uses the part after `#`.

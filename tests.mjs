@@ -1,7 +1,7 @@
 // Verifies every practice question: answer keys parse, MCQ indexes valid, compare symbols valid,
 // and the stored answers pass the same checker the site uses.
 import { TOPICS } from './js/content/index.js';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { checkQuestion, checkBlank, answerText, THINK } from './js/engine.js';
 import { diagnose, feedback } from './js/marking.js';
 import { UNITS, boxContext } from './js/units.js';
@@ -107,7 +107,7 @@ for (const [template, blanks, typed, kind, whys, has, not] of marks) {
   if (miss) { bad++; console.log(`FAIL marking ${template} ${typed}: ${d.kind} [${d.whys}] ${text}`); }
 }
 // the printed unit is accepted, and a contradictory one is not, in every number box on the site, in English and in Lao
-const LAO = Object.assign({}, ...[1, 2, 3, 4, 5, 6].map(k => JSON.parse(readFileSync(new URL(`./js/i18n/lo/p${k}.json`, import.meta.url)))));
+const LAO = Object.assign({}, ...readdirSync(new URL('./js/i18n/lo/topics/', import.meta.url)).map(f => JSON.parse(readFileSync(new URL('./js/i18n/lo/topics/' + f, import.meta.url), 'utf8'))));
 let units = 0;
 for (const [tid, t] of Object.entries(TOPICS)) (t.practice || []).forEach((q, k) => {
   if (q.type !== 'blanks') return;
@@ -145,6 +145,11 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
   is('old records', scoreLine(topicScore(topic)), '1 on your own · 1 with help · 1 solution opened · 6 left');
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
+}
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
