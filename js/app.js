@@ -14,8 +14,10 @@ import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, is
 import * as A from './art.js';
 import { laoDigitsOn, setLaoDigits } from './digits.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+mountWide(main, tr);
 const SITE = 'Lao Maths Thinkers';
 
 // Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6). Topic links (#/t/id) work from anywhere.

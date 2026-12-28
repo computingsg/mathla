@@ -289,6 +289,7 @@ export const LO = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'ຂ້ອຍອ່ານ{box}ບໍ່ອອກ. ໃຫ້ພິມແຕ່ຈຳນວນ ເຊັ່ນ <b>12</b>, <b>0,5</b> ຫຼື <b>3/4</b>.',
   'I cannot read that answer. Look at the example under the box.': 'ຂ້ອຍອ່ານຄຳຕອບນັ້ນບໍ່ອອກ. ເບິ່ງຕົວຢ່າງຢູ່ກ້ອງຫ້ອງຄຳຕອບ.',
   'I cannot read {box}. Look at the example under the boxes.': 'ຂ້ອຍອ່ານ{box}ບໍ່ອອກ. ເບິ່ງຕົວຢ່າງຢູ່ກ້ອງຫ້ອງຄຳຕອບ.',
+  'Slide sideways to see the rest': 'ເລື່ອນໄປທາງຂ້າງ ເພື່ອເບິ່ງສ່ວນທີ່ເຫຼືອ',
   'How to type numbers': 'ວິທີພິມຈຳນວນ',
   'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'ພິມຈຳນວນຖ້ວນດ້ວຍຕົວເລກເທົ່ານັ້ນ. ບໍ່ຕ້ອງພິມເຄື່ອງໝາຍ (,), (.) ຫຼື ຍະຫວ່າງ ທີ່ເຈົ້າເຫັນຢູ່ໃນຈຳນວນໃຫຍ່.',
   'Accepted': 'ພິມແບບນີ້ໄດ້',
