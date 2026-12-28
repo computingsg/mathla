@@ -70,8 +70,8 @@ export const FILES = {
   "p2/unit8.js": ["p2t20","p2t21","p2t22","p2S3","p2L5"],
   "p2/unit9.js": ["p2t23","p2t24"],
   "p2/unit10.js": ["p2CZ"],
-  "laos.js?v=20261228c": ["p1L5","p2L6","p3L5","p3L6","L3","L4","p5L4","p5S5"],
-  "data-chance.js?v=20261228c": ["p1L6","p2L7","L5","p5L5","p6L5"],
+  "laos.js?v=20261229a": ["p1L5","p2L6","p3L5","p3L6","L3","L4","p5L4","p5S5"],
+  "data-chance.js?v=20261229a": ["p1L6","p2L7","L5","p5L5","p6L5"],
 };
 // topic → [the ids of the questions that count towards its stars, its picture (all of it if the unit file has none)]
 export const SUMMARY = {

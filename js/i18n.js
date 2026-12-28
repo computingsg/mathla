@@ -4,7 +4,7 @@
 //  - Catalog titles and blurbs: i18n/lo/catalog.json (English → Lao), applied once at startup.
 //  - Topic content: js/i18n/lo/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Lao]; a stale or missing entry leaves the English in place.
-import { labelTopic } from './labels.js?v=20261228c';
+import { labelTopic } from './labels.js?v=20261229a';
 import { walk, hash } from './walk.js';
 
 const KEY = 'lamt-lang';
@@ -289,6 +289,17 @@ export const LO = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'ຂ້ອຍອ່ານ{box}ບໍ່ອອກ. ໃຫ້ພິມແຕ່ຈຳນວນ ເຊັ່ນ <b>12</b>, <b>0,5</b> ຫຼື <b>3/4</b>.',
   'I cannot read that answer. Look at the example under the box.': 'ຂ້ອຍອ່ານຄຳຕອບນັ້ນບໍ່ອອກ. ເບິ່ງຕົວຢ່າງຢູ່ກ້ອງຫ້ອງຄຳຕອບ.',
   'I cannot read {box}. Look at the example under the boxes.': 'ຂ້ອຍອ່ານ{box}ບໍ່ອອກ. ເບິ່ງຕົວຢ່າງຢູ່ກ້ອງຫ້ອງຄຳຕອບ.',
+  'How to type numbers': 'ວິທີພິມຈຳນວນ',
+  'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'ພິມຈຳນວນຖ້ວນດ້ວຍຕົວເລກເທົ່ານັ້ນ. ບໍ່ຕ້ອງພິມເຄື່ອງໝາຍ (,), (.) ຫຼື ຍະຫວ່າງ ທີ່ເຈົ້າເຫັນຢູ່ໃນຈຳນວນໃຫຍ່.',
+  'Accepted': 'ພິມແບບນີ້ໄດ້',
+  'Not accepted': 'ພິມແບບນີ້ບໍ່ໄດ້',
+  'Whole number': 'ຈຳນວນຖ້ວນ',
+  'Decimal': 'ຈຳນວນທົດສະນິຍົມ',
+  'Fraction': 'ເລກສ່ວນ',
+  'In a decimal, a point and a comma both work: <b>0.5</b> and <b>0,5</b> are the same.': 'ຈຳນວນທົດສະນິຍົມໃຊ້ (.) ຫຼື (,) ກໍໄດ້: <b>0.5</b> ແລະ <b>0,5</b> ແມ່ນຈຳນວນດຽວກັນ.',
+  'A fraction must be in its simplest form.': 'ເລກສ່ວນຕ້ອງຄັດຈ້ອນໃຫ້ຮຽບຮ້ອຍ.',
+  'Check how you typed the number. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.': 'ກວດວິທີທີ່ເຈົ້າພິມຈຳນວນ. ໃຫ້ພິມ <b>20000</b>, ບໍ່ແມ່ນ <b>20,000</b>, <b>20.000</b> ຫຼື <b>20 000</b>.',
+  'Check how you typed {box}. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.': 'ກວດວິທີທີ່ເຈົ້າພິມ{box}. ໃຫ້ພິມ <b>20000</b>, ບໍ່ແມ່ນ <b>20,000</b>, <b>20.000</b> ຫຼື <b>20 000</b>.',
   // engine.js: thinking-skill labels
   'Spot the error': 'ຊອກບ່ອນຜິດ',
   'Explain your thinking': 'ອະທິບາຍວິທີຄິດ',

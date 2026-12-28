@@ -7,12 +7,13 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it everywhere (grep for it) whenever one of these files changes.
-import { renderQuestion } from './engine.js?v=20261228c';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
-import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
+import { renderQuestion } from './engine.js?v=20261229a';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261229a';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
+import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
 import { laoDigitsOn, setLaoDigits } from './digits.js';
+import { mountNumberNote } from './numbers.js?v=20261229a';
 
 const main = document.getElementById('main');
 const SITE = 'Lao Maths Thinkers';
@@ -293,6 +294,7 @@ function renderTopic(id) {
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
+  mountNumberNote(main, tr);
   update();
   sectionNav(main, [
     { label: tr('Example'), el: main.querySelector('#explore') },
@@ -345,7 +347,7 @@ const ABOUT_EN = `
   <p>Grades 1 to 5 are matched to the units of the Ministry of Education and Sports mathematics textbooks. Primary school in Laos has five years, so our sixth level is for <b>the first year of lower secondary (M1)</b>, or for keen Grade 5 pupils. The government has announced a move to six years of primary from 2028–2029.</p>
   <p>Many pages are <b>enrichment</b>: heads-and-legs puzzles, magic squares, the pigeonhole principle and route counting are not in the primary books. Each page ends with notes that say where it fits, what children often get wrong and one tip. The full list is in <a href="${MAP_DOC}" rel="noopener">docs/LAO-ALIGNMENT.md</a>. We matched units from the books' contents pages, so a teacher may know a better place for some of them.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals with a comma or a point (<code>0,5</code> or <code>0.5</code>), large numbers with or without spaces (<code>35 000</code> or <code>35000</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), in ordinary digits or Lao digits (<code data-keep-digits>໓໕</code>). Press <b data-keep-digits>໑໒໓</b> at the top to see every number on the site in Lao digits. A fraction must be in its <b>simplest form</b>: <code>10/24</code> gets a gentle reminder. You can leave the unit out. If your child types one, in English or Lao, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres.</p>
+  <p>Answer boxes accept whole numbers, decimals with a comma or a point (<code>0,5</code> or <code>0.5</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), in ordinary digits or Lao digits (<code data-keep-digits>໓໕</code>). Whole numbers are typed with digits only: <code>20000</code>, not <code>20,000</code>, <code>20.000</code> or <code>20 000</code>. Press <b data-keep-digits>໑໒໓</b> at the top to see every number on the site in Lao digits. A fraction must be in its <b>simplest form</b>: <code>10/24</code> gets a gentle reminder. You can leave the unit out. If your child types one, in English or Lao, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <h3>Please check the Lao</h3>
   <p>The Lao text was translated by AI, using the words of the Ministry's textbooks where we could find them. <b>A Lao teacher has not checked it yet.</b> If a word or a question sounds wrong, please <a href="${ISSUES}" rel="noopener">tell us on GitHub</a>.</p>
   <h3>Credits and licence</h3>
@@ -366,7 +368,7 @@ const ABOUT_LO = `
   <p>ປ.1 ຫາ ປ.5 ໄດ້ທຽບກັບບົດຕ່າງໆ ໃນປຶ້ມແບບຮຽນຄະນິດສາດ ຂອງກະຊວງສຶກສາທິການ ແລະ ກິລາ. ໂຮງຮຽນປະຖົມຂອງລາວມີ 5 ປີ ສະນັ້ນ ລະດັບທີຫົກຂອງພວກເຮົາແມ່ນສຳລັບ <b>ມ.1</b> ຫຼື ນັກຮຽນ ປ.5 ທີ່ຢາກທ້າທາຍຕົນເອງ. ລັດຖະບານໄດ້ປະກາດວ່າຈະປ່ຽນເປັນປະຖົມ 6 ປີ ຕັ້ງແຕ່ສົກຮຽນ 2028–2029.</p>
   <p>ຫຼາຍໜ້າແມ່ນ<b>ບົດເສີມ</b>: ໂຈດຫົວກັບຂາ, ຮູບຈະຕຸລັດມະຫັດສະຈັນ, ຫຼັກການຮັງນົກກາງແກ ແລະ ການນັບເສັ້ນທາງ ບໍ່ມີໃນປຶ້ມປະຖົມ. ທ້າຍແຕ່ລະໜ້າມີໝາຍເຫດບອກວ່າໜ້ານັ້ນກົງກັບບົດໃດ, ເດັກມັກຜິດບ່ອນໃດ ແລະ ຄຳແນະນຳໜຶ່ງຂໍ້. ລາຍການທັງໝົດຢູ່ໃນ <a href="${MAP_DOC}" rel="noopener">docs/LAO-ALIGNMENT.md</a>. ພວກເຮົາທຽບຈາກໜ້າສາລະບານຂອງປຶ້ມ ສະນັ້ນ ຄູອາດຮູ້ຈັກບ່ອນທີ່ເໝາະສົມກວ່າ.</p>
   <h3>ການພິມຄຳຕອບ</h3>
-  <p>ຫ້ອງຄຳຕອບຮັບຈຳນວນຖ້ວນ, ຈຳນວນທົດສະນິຍົມທີ່ໃຊ້ (,) ຫຼື (.) (<code>0,5</code> ຫຼື <code>0.5</code>), ຈຳນວນໃຫຍ່ທີ່ມີ ຫຼື ບໍ່ມີຍະຫວ່າງ (<code>35 000</code> ຫຼື <code>35000</code>), ເລກສ່ວນ (<code>7/4</code>), ເລກສ່ວນປະສົມ (<code>1 3/4</code>) ແລະ ຈຳນວນລົບ (<code>-5</code>) ຈະພິມດ້ວຍເລກທຳມະດາ ຫຼື ເລກລາວ (<code data-keep-digits>໓໕</code>) ກໍໄດ້. ກົດ <b data-keep-digits>໑໒໓</b> ຢູ່ດ້ານເທິງ ເພື່ອເບິ່ງທຸກຈຳນວນເປັນເລກລາວ. ເລກສ່ວນຕ້ອງ<b>ຄັດຈ້ອນ</b>ໃຫ້ຮຽບຮ້ອຍ: ຖ້າພິມ <code>10/24</code> ຈະມີຄຳເຕືອນ. ບໍ່ພິມຫົວໜ່ວຍກໍໄດ້. ຖ້າພິມ (ພາສາລາວ ຫຼື ອັງກິດ) ຕ້ອງເປັນຫົວໜ່ວຍທີ່ໂຈດຖາມ: ຖ້າໂຈດຖາມຄວາມຍາວເປັນຊັງຕີແມັດ <code>80 kg</code> ຈະບໍ່ຖືກ.</p>
+  <p>ຫ້ອງຄຳຕອບຮັບຈຳນວນຖ້ວນ, ຈຳນວນທົດສະນິຍົມທີ່ໃຊ້ (,) ຫຼື (.) (<code>0,5</code> ຫຼື <code>0.5</code>), ເລກສ່ວນ (<code>7/4</code>), ເລກສ່ວນປະສົມ (<code>1 3/4</code>) ແລະ ຈຳນວນລົບ (<code>-5</code>) ຈະພິມດ້ວຍເລກທຳມະດາ ຫຼື ເລກລາວ (<code data-keep-digits>໓໕</code>) ກໍໄດ້. ຈຳນວນຖ້ວນໃຫ້ພິມດ້ວຍຕົວເລກເທົ່ານັ້ນ: <code>20000</code>, ບໍ່ແມ່ນ <code>20,000</code>, <code>20.000</code> ຫຼື <code>20 000</code>. ກົດ <b data-keep-digits>໑໒໓</b> ຢູ່ດ້ານເທິງ ເພື່ອເບິ່ງທຸກຈຳນວນເປັນເລກລາວ. ເລກສ່ວນຕ້ອງ<b>ຄັດຈ້ອນ</b>ໃຫ້ຮຽບຮ້ອຍ: ຖ້າພິມ <code>10/24</code> ຈະມີຄຳເຕືອນ. ບໍ່ພິມຫົວໜ່ວຍກໍໄດ້. ຖ້າພິມ (ພາສາລາວ ຫຼື ອັງກິດ) ຕ້ອງເປັນຫົວໜ່ວຍທີ່ໂຈດຖາມ: ຖ້າໂຈດຖາມຄວາມຍາວເປັນຊັງຕີແມັດ <code>80 kg</code> ຈະບໍ່ຖືກ.</p>
   <h3>ຊ່ວຍກວດພາສາລາວໃຫ້ແດ່</h3>
   <p>ຂໍ້ຄວາມພາສາລາວແປດ້ວຍ AI ໂດຍໃຊ້ຄຳສັບຈາກປຶ້ມແບບຮຽນຂອງກະຊວງເທົ່າທີ່ຊອກໄດ້. <b>ຍັງບໍ່ທັນມີຄູຄົນລາວກວດເທື່ອ.</b> ຖ້າຄຳໃດ ຫຼື ໂຈດໃດຟັງແລ້ວບໍ່ຖືກ ກະລຸນາ<a href="${ISSUES}" rel="noopener">ບອກພວກເຮົາຢູ່ GitHub</a>.</p>
   <h3>ທີ່ມາ ແລະ ລິຂະສິດ</h3>

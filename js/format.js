@@ -58,9 +58,9 @@ const BIG = { k: 1e3, thousand: 1e3, 'ພັນ': 1e3, 'ໝື່ນ': 1e4, 'ຫ
 function parseShortMoney(raw) {
   const m = loDigits(raw).trim().toLowerCase().match(new RegExp(`^(.*\\d)\\s*(${Object.keys(BIG).join('|')})(?:\\s*${MONEY})?$`));
   if (!m) return [];
-  return [parseNum(m[1]), parseNumLo(m[1])].filter(isFinite).flatMap(n => (BIG[m[2]] === 1e3 ? [n * 1e3, n] : [n * BIG[m[2]]]));
+  return [parseNum(m[1])].filter(isFinite).flatMap(n => (BIG[m[2]] === 1e3 ? [n * 1e3, n] : [n * BIG[m[2]]]));
 }
-export const numReadings = raw => [parseNum(raw), parseNumLo(raw), ...parseShortMoney(raw)].filter(isFinite);
+export const numReadings = raw => [parseNum(raw), ...parseShortMoney(raw)].filter(isFinite);
 export function sameNum(a, b) {
   if (!isFinite(a) || !isFinite(b)) return false;
   return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));

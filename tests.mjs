@@ -57,12 +57,12 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
-pc.push([{ answer: 2.5 }, '2,5', true], [{ answer: 125000 }, '125.000', true], [{ answer: 125000 }, '125 000 kip', true], [{ answer: 125000 }, '125,000₭', true], [{ answer: 1.25 }, '1,25', true], [{ answer: 1200 }, '1,200', true], [{ answer: 45 }, '45 ນາທີ', true], [{ answer: 3.5 }, '3,5 km', true], [{ kind: 'set', answer: [3, 5] }, '3 ແລະ 5', true],
+pc.push([{ answer: 2.5 }, '2,5', true], [{ answer: 125000 }, '125.000', false], [{ answer: 125000 }, '125 000 kip', false], [{ answer: 125000 }, '125,000₭', false], [{ answer: 1.25 }, '1,25', true], [{ answer: 1200 }, '1,200', false], [{ answer: 45 }, '45 ນາທີ', true], [{ answer: 3.5 }, '3,5 km', true], [{ kind: 'set', answer: [3, 5] }, '3 ແລະ 5', true],
   // A decimal comma is not a thousands comma: "2,5" is never 25.
-  [{ answer: 25 }, '2,5', false], [{ answer: 125 }, '1,25', false], [{ answer: 1250000 }, '1,250,000', true], [{ answer: 1250000 }, '1.250.000', true],
+  [{ answer: 25 }, '2,5', false], [{ answer: 125 }, '1,25', false], [{ answer: 1250000 }, '1,250,000', false], [{ answer: 1250000 }, '1.250.000', false],
   // Counting words, and short ways to write kip.
   [{ answer: 7 }, '7 ໜ່ວຍ', true], [{ answer: 7 }, '7 ໜ່ວຍໝາກມ່ວງ', true], [{ answer: 3 }, '3 ວິທີ', true], [{ answer: 24 }, '24 cm³', true],
-  [{ answer: 30000 }, '30 ພັນ', true], [{ answer: 30 }, '30 ພັນກີບ', true], [{ answer: 35000 }, '35k', true], [{ answer: 1500000 }, '1,5 ລ້ານ', true], [{ answer: 30000 }, '3 ໝື່ນ', true], [{ answer: 35 }, '໓໕', true], [{ answer: 2.5 }, '໒,໕ kg', true], [{ answer: 25 }, '໒,໕', false], [{ answer: 35000 }, '35\u00a0000 ກີບ', true], [{ answer: 5 / 8 }, '໕/໘', true], [{ answer: 5 / 8 }, '໑໐/໑໖', false], [{ answer: 7 }, '8 ໜ່ວຍ', false]);
+  [{ answer: 30000 }, '30 ພັນ', true], [{ answer: 30 }, '30 ພັນກີບ', true], [{ answer: 35000 }, '35k', true], [{ answer: 1500000 }, '1,5 ລ້ານ', true], [{ answer: 30000 }, '3 ໝື່ນ', true], [{ answer: 35 }, '໓໕', true], [{ answer: 2.5 }, '໒,໕ kg', true], [{ answer: 25 }, '໒,໕', false], [{ answer: 35000 }, '35\u00a0000 ກີບ', false], [{ answer: 5 / 8 }, '໕/໘', true], [{ answer: 5 / 8 }, '໑໐/໑໖', false], [{ answer: 7 }, '8 ໜ່ວຍ', false]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 // ----- marking: what is said about a wrong answer -----
 // [template, blanks, typed, expected kind, expected reason per box, words the feedback must have, words it must not have]
@@ -86,9 +86,9 @@ const marks = [
   ['{f:0,1}', [{ answer: 6 }, { answer: 8 }], ['3', '4'], 'nearly', 'equal,equal', 'another form', 'simplest'],
   ['{f:0,1} and {2}', [{ answer: 1 }, { answer: 2 }, { answer: 9 }], ['2', '4', '8'], 'value', 'form,form,value', 'simplest form|Answer 3 is not right', ''],
   // kip: a box may ask for kip or for thousand kip
-  ['{0} kip', one(30000), ['30 000 ກີບ'], '', '', '', ''], ['{0} kip', one(30000), ['₭30,000'], '', '', '', ''], ['{0} kip', one(30000), ['30 ພັນກີບ'], '', '', '', ''], ['{0} kip', one(30000), ['30k'], '', '', '', ''],
+  ['{0} kip', one(30000), ['30 000 ກີບ'], 'entry', 'sep', '20000', ''], ['{0} kip', one(30000), ['₭30,000'], 'entry', 'sep', '20000', ''], ['{0} kip', one(30000), ['30 ພັນກີບ'], '', '', '', ''], ['{0} kip', one(30000), ['30k'], '', '', '', ''],
   ['{0} kip', one(30), ['30 thousand kip'], 'nearly', 'unit', 'in <b>kip</b>', ''], ['{0} kip', one(30000), ['30'], 'value', 'value', '', 'unit'],
-  ['{0} thousand kip', one(30), ['30 thousand kip'], '', '', '', ''], ['{0} ພັນກີບ', one(30), ['໓໐ ພັນກີບ'], '', '', '', ''], ['{0} thousand kip', one(30), ['30 ພັນ'], '', '', '', ''], ['{0} thousand kip', one(30), ['30 000 kip'], '', '', '', ''],
+  ['{0} thousand kip', one(30), ['30 thousand kip'], '', '', '', ''], ['{0} ພັນກີບ', one(30), ['໓໐ ພັນກີບ'], '', '', '', ''], ['{0} thousand kip', one(30), ['30 ພັນ'], '', '', '', ''], ['{0} thousand kip', one(30), ['30 000 kip'], 'entry', 'sep', '20000', ''],
   ['{0} thousand kip', one(30), ['30 kip'], 'nearly', 'unit', 'thousand kip', ''], ['{0} ພັນກີບ', one(30), ['30000'], 'value', 'value', '', 'unit'], ['{0} kip', one(30000), ['30000 kg'], 'nearly', 'unit', 'kip', ''],
   // Lao unit words, counting words and digits
   ['{0} ນາທີຫຼັງຈາກນັ້ນ', one(45), ['45 minutes'], '', '', '', ''], ['{0} ນາທີ', one(45), ['໔໕ ນາທີ'], '', '', '', ''], ['{0} ນາທີ', one(45), ['45 ຊົ່ວໂມງ'], 'nearly', 'unit', 'minutes', ''], ['{0} minutes', one(45), ['45 ວິ'], 'nearly', 'unit', 'minutes', ''],
@@ -150,6 +150,16 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
