@@ -353,7 +353,7 @@ const ABOUT_EN = `
   <h3>Typing answers</h3>
   <p>Answer boxes accept whole numbers, decimals with a comma or a point (<code>0,5</code> or <code>0.5</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>), in ordinary digits or Lao digits (<code data-keep-digits>໓໕</code>). Whole numbers are typed with digits only: <code>20000</code>, not <code>20,000</code>, <code>20.000</code> or <code>20 000</code>. Press <b data-keep-digits>໑໒໓</b> at the top to see every number on the site in Lao digits. A fraction must be in its <b>simplest form</b>: <code>10/24</code> gets a gentle reminder. You can leave the unit out. If your child types one, in English or Lao, it must be the unit the question asks for: <code>80 kg</code> is not accepted for a length in centimetres.</p>
   <h3>Please check the Lao</h3>
-  <p>The Lao text was translated by AI, using the words of the Ministry's textbooks where we could find them. <b>A Lao teacher has not checked it yet.</b> If a word or a question sounds wrong, please <a href="${ISSUES}" rel="noopener">tell us on GitHub</a>.</p>
+  <p>The Lao text was translated by AI, using the words of the Ministry's textbooks where we could find them. If a word or a question sounds wrong, please <a href="${ISSUES}" rel="noopener">tell us on GitHub</a>.</p>
   <h3>Credits and licence</h3>
   <p>Adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG. The topic order follows the contents list of a maths-thinking workbook; no text or pictures from it are used. The painted scenes were made with AI. Khaen the saola calf and every maths diagram are drawn in code to match the numbers in the question. The woven borders are our own patterns, inspired by the hem of the sinh. Content and pictures: <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>. Code: MIT.</p>`;
 const ABOUT_LO = `
@@ -374,7 +374,7 @@ const ABOUT_LO = `
   <h3>ການພິມຄຳຕອບ</h3>
   <p>ຫ້ອງຄຳຕອບຮັບຈຳນວນຖ້ວນ, ຈຳນວນທົດສະນິຍົມທີ່ໃຊ້ (,) ຫຼື (.) (<code>0,5</code> ຫຼື <code>0.5</code>), ເລກສ່ວນ (<code>7/4</code>), ເລກສ່ວນປະສົມ (<code>1 3/4</code>) ແລະ ຈຳນວນລົບ (<code>-5</code>) ຈະພິມດ້ວຍເລກທຳມະດາ ຫຼື ເລກລາວ (<code data-keep-digits>໓໕</code>) ກໍໄດ້. ຈຳນວນຖ້ວນໃຫ້ພິມດ້ວຍຕົວເລກເທົ່ານັ້ນ: <code>20000</code>, ບໍ່ແມ່ນ <code>20,000</code>, <code>20.000</code> ຫຼື <code>20 000</code>. ກົດ <b data-keep-digits>໑໒໓</b> ຢູ່ດ້ານເທິງ ເພື່ອເບິ່ງທຸກຈຳນວນເປັນເລກລາວ. ເລກສ່ວນຕ້ອງ<b>ຄັດຈ້ອນ</b>ໃຫ້ຮຽບຮ້ອຍ: ຖ້າພິມ <code>10/24</code> ຈະມີຄຳເຕືອນ. ບໍ່ພິມຫົວໜ່ວຍກໍໄດ້. ຖ້າພິມ (ພາສາລາວ ຫຼື ອັງກິດ) ຕ້ອງເປັນຫົວໜ່ວຍທີ່ໂຈດຖາມ: ຖ້າໂຈດຖາມຄວາມຍາວເປັນຊັງຕີແມັດ <code>80 kg</code> ຈະບໍ່ຖືກ.</p>
   <h3>ຊ່ວຍກວດພາສາລາວໃຫ້ແດ່</h3>
-  <p>ຂໍ້ຄວາມພາສາລາວແປດ້ວຍ AI ໂດຍໃຊ້ຄຳສັບຈາກປຶ້ມແບບຮຽນຂອງກະຊວງເທົ່າທີ່ຊອກໄດ້. <b>ຍັງບໍ່ທັນມີຄູຄົນລາວກວດເທື່ອ.</b> ຖ້າຄຳໃດ ຫຼື ໂຈດໃດຟັງແລ້ວບໍ່ຖືກ ກະລຸນາ<a href="${ISSUES}" rel="noopener">ບອກພວກເຮົາຢູ່ GitHub</a>.</p>
+  <p>ຂໍ້ຄວາມພາສາລາວແປດ້ວຍ AI ໂດຍໃຊ້ຄຳສັບຈາກປຶ້ມແບບຮຽນຂອງກະຊວງເທົ່າທີ່ຊອກໄດ້. ຖ້າຄຳໃດ ຫຼື ໂຈດໃດຟັງແລ້ວບໍ່ຖືກ ກະລຸນາ<a href="${ISSUES}" rel="noopener">ບອກພວກເຮົາຢູ່ GitHub</a>.</p>
   <h3>ທີ່ມາ ແລະ ລິຂະສິດ</h3>
   <p>ດັດແປງຈາກ <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> ຂອງ ComputingSG. ລຳດັບບົດອີງໃສ່ສາລະບານຂອງປຶ້ມຝຶກຄິດຄະນິດສາດຫົວໜຶ່ງ ໂດຍບໍ່ໄດ້ໃຊ້ຂໍ້ຄວາມ ຫຼື ຮູບຈາກປຶ້ມນັ້ນ. ຮູບແຕ້ມທິວທັດສ້າງດ້ວຍ AI. ແຄນ ລູກເສົາຫຼາ ແລະ ຮູບຄະນິດສາດທຸກຮູບແຕ້ມດ້ວຍລະຫັດ ໃຫ້ກົງກັບຕົວເລກໃນໂຈດ. ລາຍຕ່ຳແມ່ນພວກເຮົາອອກແບບເອງ ໂດຍໄດ້ແຮງບັນດານໃຈຈາກຕີນສິ້ນ. ເນື້ອໃນ ແລະ ຮູບ: <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>. ລະຫັດ: MIT.</p>`;
 function renderAbout() {
