@@ -3,7 +3,7 @@
 Free, interactive maths-thinking practice for pupils in Laos. It opens in English, and the **EN | ລາວ** switch turns
 every page into Lao, including the words inside the drawings.
 
-**Live site:** https://computing.sg/mathla/ (once GitHub Pages is enabled for this repository)
+**Live site:** https://computing.sg/mathla/
 
 - **Let's Explore** (ມາຄົ້ນຫານຳກັນ): worked examples, one step at a time
 - **Remember**: the key ideas in a few sentences

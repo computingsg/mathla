@@ -14,9 +14,11 @@ import { t as tr, isLo, setLang, artLabel, translateCatalogs, translateTopic, is
 import * as A from './art.js';
 import { laoDigitsOn, setLaoDigits } from './digits.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { fitLabels } from './fit.js';
 import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+fitLabels(main);
 mountWide(main, tr);
 const SITE = 'Lao Maths Thinkers';
 
@@ -73,7 +75,7 @@ function shell() {
   nav.append(dig);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for children in Laos, from Grade 1 to the first year of lower secondary. The scenes were painted with AI; Khaen the saola calf and every maths diagram are drawn by hand in code.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -330,7 +332,7 @@ function renderProgress() {
 
 // ---------- For parents & teachers (English and Lao versions) ----------
 const MAP_DOC = 'https://github.com/computingsg/mathla/blob/main/docs/LAO-ALIGNMENT.md';
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
+const ORIGINAL = 'https://computing.sg/mathsg/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const ISSUES = 'https://github.com/computingsg/mathla/issues';
 const ABOUT_EN = `
