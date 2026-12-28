@@ -29,7 +29,7 @@ export const UNITS = [
       { id: 'p5L1', n: 'Life', title: 'Maths in Life: Packing with the Least Material', feature: true },
       { id: 'p5L4', n: 'Life', title: 'Maths in Life: Riding the Lao–China Railway', feature: true },
     ] },
-  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#a86a14',
+  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#a06411',
     topics: [
       { id: 'p5t12', n: 12, title: 'Spreading the News Fastest' },
       { id: 'p5t13', n: 13, title: 'Winning Strategies' },
@@ -64,7 +64,7 @@ export const UNITS = [
       { id: 'p5t22', n: 22, title: 'Counting Shortest Routes' },
       { id: 'p5t23', n: 23, title: 'Shortest Routes on Tricky Maps' },
     ] },
-  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#a86a14',
+  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#a06411',
     topics: [{ id: 'p5t24', n: 24, title: 'Colouring Maps' }] },
   { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#a83a33',
     topics: [

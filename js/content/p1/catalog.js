@@ -32,7 +32,7 @@ export const UNITS = [
       { id: 'p1L1', n: 'Life', title: 'Maths in Life: Why Is There No 3,000-kip Note?', feature: true },
       { id: 'p1L5', n: 'Life', title: 'Maths in Life: Lao Numerals', feature: true },
     ] },
-  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#a86a14',
+  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#a06411',
     topics: [
       { id: 'p1t11', n: 11, title: 'Points, Lines, Faces and Solids' },
       { id: 'p1t12', n: 12, title: 'Solid Shapes' },

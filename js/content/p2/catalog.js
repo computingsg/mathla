@@ -26,7 +26,7 @@ export const UNITS = [
       { id: 'p2S1', n: 'Story', title: 'Maths Story: The Magic Square Lantern', feature: true },
       { id: 'p2L1', n: 'Life', title: 'Maths in Life: Did Uncle Really Earn 15 Thousand Kip?', feature: true },
     ] },
-  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#a86a14',
+  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#a06411',
     topics: [
       { id: 'p2t09', n: 9, title: 'Perimeter and Area on a Grid' },
       { id: 'p2t10', n: 10, title: 'Adding and Taking Away Cubes' },

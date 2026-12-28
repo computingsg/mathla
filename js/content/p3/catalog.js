@@ -25,7 +25,7 @@ export const UNITS = [
       { id: 'p3t07', n: 7, title: 'Pick a Base Number' },
       { id: 'p3S2', n: 'Story', title: 'Maths Story: The Sudoku Corner', feature: true },
     ] },
-  { id: 4, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#a86a14',
+  { id: 4, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#a06411',
     topics: [
       { id: 'p3t08', n: 8, title: 'Clever Perimeters' },
       { id: 'p3t09', n: 9, title: 'Clever Areas' },
@@ -65,7 +65,7 @@ export const UNITS = [
       { id: 'p3t23', n: 23, title: 'Passing the Ball' },
       { id: 'p3L4', n: 'Life', title: 'Maths in Life: The Rubbish Truck\'s Route', feature: true },
     ] },
-  { id: 10, part: 'B', title: 'Multiplying Choices', icon: 'mult', color: '#a86a14',
+  { id: 10, part: 'B', title: 'Multiplying Choices', icon: 'mult', color: '#a06411',
     topics: [
       { id: 'p3t24', n: 24, title: 'Counting Shapes' },
       { id: 'p3t25', n: 25, title: 'Making Numbers with Rules' },
